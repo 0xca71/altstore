@@ -5,6 +5,37 @@
   "iconURL": "https://github.com/0xca71.png",
   "website": "https://github.com/0xca71",
   "tintColor": "#6366F1",
-  "apps": [],
+  "apps": [
+    {
+      "name": "Photos",
+      "bundleIdentifier": "com.ethwood.photos",
+      "developerName": "0xca71",
+      "subtitle": "A native photo library for Immich",
+      "localizedDescription": "A native iOS client for a self-hosted Immich server.",
+      "iconURL": "https://raw.githubusercontent.com/0xca71/photos-app/main/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "category": "photo-video",
+      "versions": [
+        {
+          "version": "0.8.6",
+          "buildVersion": "1",
+          "date": "2026-11-30T14:40:34Z",
+          "downloadURL": "https://github.com/0xca71/photos-app/releases/download/ipa-46440301863-1/Photos.ipa",
+          "size": 55105240,
+          "sha256": "fe3f62983bccfce1ad1694e5dbb0e8369e1f6ef846e0b4d1f217703fac349255",
+          "localizedDescription": "Unsigned IPA from https://github.com/0xca71/photos-app/actions/runs/46440301863 (commit abacb4d1b990a1920763e36e3fa625c2abc9fe44).",
+          "minOSVersion": "18.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Face ID unlocks your Hidden album.",
+          "NSLocalNetworkUsageDescription": "Photos connects to your Cloud server on your home network.",
+          "NSPhotoLibraryAddUsageDescription": "Photos saves photos and videos from your Cloud library to this iPhone when you choose Save to This iPhone.",
+          "NSPhotoLibraryUsageDescription": "Photos shows the photos and videos on this iPhone alongside your Cloud library, and backs them up when backup is on."
+        }
+      }
+    }
+  ],
   "news": []
 }
