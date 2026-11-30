@@ -1,0 +1,10 @@
+{
+  "name": "0xca71 Apps",
+  "subtitle": "Personal iOS apps",
+  "description": "Unsigned iOS builds maintained by 0xca71. AltStore signs each app for your Apple account when you install it.",
+  "iconURL": "https://github.com/0xca71.png",
+  "website": "https://github.com/0xca71",
+  "tintColor": "#6366F1",
+  "apps": [],
+  "news": []
+}
