@@ -6,7 +6,7 @@ on:
     types:
       - app-released
   schedule:
-    - cron: "17 */6 * * *"
+    - cron: "17 */12 * * *"
 
 permissions:
   contents: write
@@ -15,7 +15,7 @@ permissions:
 
 concurrency:
   group: altstore-source
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   sync:
@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Check out source repository
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Generate source.json
         env:

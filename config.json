@@ -12,13 +12,13 @@
       "repo": "0xca71/photos-app",
       "name": "Photos",
       "developerName": "0xca71",
-      "subtitle": "A native client for Gallery",
-      "localizedDescription": "A native iOS client for a self-hosted Gallery server.",
+      "subtitle": "A native photo library for Immich",
+      "localizedDescription": "A native iOS client for a self-hosted Immich server.",
       "iconURL": "https://raw.githubusercontent.com/0xca71/photos-app/main/App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "category": "photo-video",
       "assetPattern": "Photos.ipa",
       "includePrereleases": false,
-      "maxVersions": 10
+      "maxVersions": 1
     }
   ]
 }

@@ -21,7 +21,7 @@ https://raw.githubusercontent.com/0xca71/altstore/main/source.json
 - `config.json` is the registry for any number of public app repositories.
 - The scheduled, manual, and `repository_dispatch` workflow reads public GitHub Releases.
 - Each matching IPA is downloaded temporarily and its `Info.plist`, privacy usage descriptions, embedded provisioning entitlements, version, minimum OS, byte size, and SHA-256 are read from the archive.
-- `scripts/validate_source.py` checks the generated document against the current AltStore Classic source keys before publishing it.
+- `scripts/validate_source.py` checks the generated fields against the [official AltStore Classic source format](https://faq.altstore.io/developers/make-a-source) before publishing.
 - GitHub Pages serves only the generated `source.json`. IPA files remain public Release assets in their app repositories.
 
 An app is omitted until it has a public Release containing the configured IPA asset. This keeps the source honest and avoids inventing a bundle identifier or permission list.
@@ -30,15 +30,15 @@ An app is omitted until it has a public Release containing the configured IPA as
 
 Add an entry to `config.json` with the repository, display metadata, icon URL, category, and Release asset pattern. The IPA's bundle identifier, versions, minimum OS, permissions, and hashes are always read from the published IPA. Supported categories are `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, and `utilities`.
 
-The source workflow runs every six hours and can also be started with **Run workflow**. App repositories may optionally send a `repository_dispatch` event named `app-released` after publishing a Release.
+The source workflow runs at 00:17 and 12:17 UTC as a fallback. It also accepts **Run workflow** and `repository_dispatch` (`app-released`).
 
 ## Photos app release workflow
 
-`0xca71/photos-app` already has a working unsigned IPA build. Its release workflow reuses that build on a GitHub-hosted macOS runner, creates a public Release asset named `Photos.ipa`, and optionally sends `app-released` to this repository.
+Run **Build unsigned IPA** on any branch of `0xca71/photos-app`. A successful build triggers the publisher on `main`: it publishes that run's existing `Photos.ipa` as an immutable per-build URL, then starts this repository's `sync.yml` immediately. Failed or cancelled builds don't publish. Refresh AltStore after Pages deployment; GitHub's CDN may briefly serve the previous JSON.
 
-To enable the immediate trigger, add an `ALTSTORE_DISPATCH_TOKEN` secret to `0xca71/photos-app`. Use a fine-grained token limited to this repository with the minimum repository contents permission required to create a repository dispatch event. The scheduled sync remains the fallback when the secret is absent.
+For immediate sync, create a fine-grained token limited to `0xca71/altstore`, with **Actions: read and write** (no Contents write). Store it as `ALTSTORE_DISPATCH_TOKEN` in the `altstore-notify` environment of `0xca71/photos-app`; restrict that environment to the `main` branch. The token is used only by the notification job, never the IPA build. If it expires or is missing, the release remains available, notification fails visibly, and the scheduled sync still picks it up.
 
-When changing the app version, update `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` in `0xca71/photos-app/project.yml`, then push a `v*` tag or run the release workflow with a tag input. The source always trusts the values inside the IPA rather than the tag name.
+Photos lists the most recently published IPA, even if a branch reuses the same version and build number. Its download URL changes per build. For an update notification on already-installed devices, change `CFBundleVersion` or `CFBundleShortVersionString` in the build; [AltStore compares these values, not release dates](https://faq.altstore.io/developers/updating-apps).
 
 ## Local checks
 

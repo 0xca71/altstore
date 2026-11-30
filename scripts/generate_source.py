@@ -246,7 +246,10 @@ def app_from_config(config: dict[str, Any], token: str | None) -> dict[str, Any]
     versions: list[dict[str, Any]] = []
     bundle_id: str | None = None
     permissions: dict[str, Any] | None = None
-    for release in github_releases(repo, token):
+    # Release listing order need not match publication order (e.g. an old branch).
+    releases = sorted(github_releases(repo, token),
+                      key=lambda r: (r.get("published_at") or "", r["id"]), reverse=True)
+    for release in releases:
         if release.get("draft") or (release.get("prerelease") and not include_prereleases):
             continue
         asset = release_asset(release, pattern)
