@@ -35,6 +35,33 @@
           "NSPhotoLibraryUsageDescription": "Photos shows the photos and videos on this iPhone alongside your Cloud library, and backs them up when backup is on."
         }
       }
+    },
+    {
+      "name": "HJMusic",
+      "bundleIdentifier": "com.0xca71.hjmusic",
+      "developerName": "0xca71",
+      "subtitle": "哈基音乐 · Navidrome 原生播放器",
+      "localizedDescription": "直连你的 Navidrome 服务器，浏览专辑、歌单和收藏，搜索歌曲，支持后台播放和锁屏控制。需要 HTTPS 服务器和 iOS 26 或更高版本。",
+      "iconURL": "https://raw.githubusercontent.com/0xca71/altstore/main/icons/hjmusic.png",
+      "category": "entertainment",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "1",
+          "date": "2026-12-19T17:21:05Z",
+          "downloadURL": "https://github.com/0xca71/altstore/releases/download/hjmusic-1.0-1/HJMusic-unsigned.ipa",
+          "size": 268529,
+          "sha256": "d6f728cfe09b3fbaf3d4cae3fecd5efa23ca7a2a15e812e23748ad6daf894aea",
+          "localizedDescription": "哈基音乐首版。支持 Navidrome 曲库、专辑、歌单、搜索、后台播放和锁屏控制。需要 iOS 26 或更高版本。",
+          "minOSVersion": "26.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "连接局域网内的 Navidrome 音乐服务器"
+        }
+      }
     }
   ],
   "news": []
