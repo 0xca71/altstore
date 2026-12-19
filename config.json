@@ -19,6 +19,18 @@
       "assetPattern": "Photos.ipa",
       "includePrereleases": false,
       "maxVersions": 1
+    },
+    {
+      "repo": "0xca71/altstore",
+      "name": "HJMusic",
+      "developerName": "0xca71",
+      "subtitle": "哈基音乐 · Navidrome 原生播放器",
+      "localizedDescription": "直连你的 Navidrome 服务器，浏览专辑、歌单和收藏，搜索歌曲，支持后台播放和锁屏控制。需要 HTTPS 服务器和 iOS 26 或更高版本。",
+      "iconURL": "https://raw.githubusercontent.com/0xca71/altstore/main/icons/hjmusic.png",
+      "category": "entertainment",
+      "assetPattern": "HJMusic-unsigned.ipa",
+      "includePrereleases": false,
+      "maxVersions": 1
     }
   ]
 }

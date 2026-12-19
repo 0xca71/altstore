@@ -22,7 +22,7 @@ https://raw.githubusercontent.com/0xca71/altstore/main/source.json
 - The scheduled, manual, and `repository_dispatch` workflow reads public GitHub Releases.
 - Each matching IPA is downloaded temporarily and its `Info.plist`, privacy usage descriptions, embedded provisioning entitlements, version, minimum OS, byte size, and SHA-256 are read from the archive.
 - `scripts/validate_source.py` checks the generated fields against the [official AltStore Classic source format](https://faq.altstore.io/developers/make-a-source) before publishing.
-- GitHub Pages serves only the generated `source.json`. IPA files remain public Release assets in their app repositories.
+- GitHub Pages serves only the generated `source.json`. IPA files are public Release assets in the repositories listed in config.json.
 
 An app is omitted until it has a public Release containing the configured IPA asset. This keeps the source honest and avoids inventing a bundle identifier or permission list.
 
@@ -31,6 +31,10 @@ An app is omitted until it has a public Release containing the configured IPA as
 Add an entry to `config.json` with the repository, display metadata, icon URL, category, and Release asset pattern. The IPA's bundle identifier, versions, minimum OS, permissions, and hashes are always read from the published IPA. Supported categories are `developer`, `entertainment`, `games`, `lifestyle`, `other`, `photo-video`, `social`, and `utilities`.
 
 The source workflow runs at 00:17 and 12:17 UTC as a fallback. It also accepts **Run workflow** and `repository_dispatch` (`app-released`).
+
+## HJMusic releases
+
+The HJMusic code repository is private. Publish the unsigned build as `HJMusic-unsigned.ipa` on a new Release in `0xca71/altstore` with a unique tag such as `hjmusic-1.0-1`. Run **Sync AltStore source** to publish immediately or wait for the scheduled sync. Bump the app version or build number for updates.
 
 ## Photos app release workflow
 
