@@ -46,13 +46,13 @@
       "category": "entertainment",
       "versions": [
         {
-          "version": "1.0",
-          "buildVersion": "1",
-          "date": "2026-12-19T17:21:05Z",
-          "downloadURL": "https://github.com/0xca71/altstore/releases/download/hjmusic-1.0-1/HJMusic-unsigned.ipa",
-          "size": 268529,
-          "sha256": "d6f728cfe09b3fbaf3d4cae3fecd5efa23ca7a2a15e812e23748ad6daf894aea",
-          "localizedDescription": "哈基音乐首版。支持 Navidrome 曲库、专辑、歌单、搜索、后台播放和锁屏控制。需要 iOS 26 或更高版本。",
+          "version": "1.1",
+          "buildVersion": "2",
+          "date": "2026-12-20T07:33:46Z",
+          "downloadURL": "https://github.com/0xca71/altstore/releases/download/hjmusic-1.1-2/HJMusic-unsigned.ipa",
+          "size": 346538,
+          "sha256": "21c6ff9976259985d9ad967d939e42a58ba0221379f9a09df35e0b1b898c7f0e",
+          "localizedDescription": "新增原生同步歌词。点开正在播放页面的歌词按钮，即可查看随音乐滚动的歌词，点按任意同步歌词可跳转。支持双语显示和逐字渐变高亮，取决于 Navidrome 提供的歌词与时间信息。需要 iOS 26 或更高版本。",
           "minOSVersion": "26.0"
         }
       ],
